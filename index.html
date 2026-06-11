@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Wireframe</title>
+    <style>
+        /* VARIABLES DE COLOR (Paleta exacta de la imagen de referencia) */
+        :root {
+            --vibrant-coral: #FF5E5B;
+            --dust-grey: #D8D8D8;
+            --ivory: #FFFFEA;
+            --strong-cyan: #00CECB;
+            --banana-cream: #FFED66;
+            --text-dark: #222222;
+        }
+
+        /* RESET Y ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: block;
+        }
+
+        /* NAVBAR (Estructura superior) */
+        .navbar {
+            display: table;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--dust-grey);
+        }
+
+        .navbar-brand {
+            display: table-cell;
+            vertical-align: middle;
+            width: 20%;
+        }
+
+        .logo-box {
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 40px;
+            border: 2px solid var(--text-dark);
+            background-color: var(--dust-grey);
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .navbar-menu {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+            width: 60%;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin: 0 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--vibrant-coral);
+        }
+
+        .navbar-actions {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            width: 20%;
+        }
+
+        /* BOTONES GENERALES */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid var(--text-dark);
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-order {
+            background-color: white;
+            color: var(--text-dark);
+        }
+
+        .btn-order:hover {
+            background-color: var(--vibrant-coral);
+            color: white;
+            border-color: var(--vibrant-coral);
+        }
+
+        .btn-explore {
+            background-color: white;
+            color: var(--text-dark);
+        }
+
+        .btn-explore:hover {
+            background-color: var(--strong-cyan);
+        }
+
+        .btn-watch {
+            background-color: white;
+            color: var(--text-dark);
+        }
+
+        .btn-watch:hover {
+            background-color: var(--banana-cream);
+        }
+
+        /* CONTENEDOR PRINCIPAL (HERO) */
+        .hero-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 50px;
+        }
+
+        /* DISEÑO DE COLUMNAS USANDO TABLE-CELL PARA MÁXIMA COMPATIBILIDAD */
+        .hero-layout {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .hero-left-col {
+            display: table-cell;
+            vertical-align: top;
+            width: 45%;
+            padding-right: 40px;
+        }
+
+        .hero-right-col {
+            display: table-cell;
+            vertical-align: top;
+            width: 55%;
+            position: relative;
+        }
+
+        /* COLUMNA IZQUIERDA: CONTENIDO */
+        .title-card {
+            border: 2px solid var(--text-dark);
+            padding: 70px 30px;
+            background-color: white;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title-card h1 {
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #444444;
+        }
+
+        .hero-buttons {
+            display: block;
+        }
+
+        .hero-buttons .btn {
+            margin-right: 15px;
+        }
+
+        /* COLUMNA DERECHA: SECCIÓN CON LA 'X' DEL WIREFRAME */
+        .wireframe-visual-zone {
+            width: 100%;
+            height: 420px;
+            position: relative;
+            border: 2px dashed var(--dust-grey);
+            border-radius: 4px;
+            background-color: rgba(216, 216, 216, 0.1);
+        }
+
+        /* Líneas diagonales que recrean el tachado del wireframe de fondo de forma estética */
+        .wireframe-visual-zone::before,
+        .wireframe-visual-zone::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+        .wireframe-visual-zone::before { left: 0; transform: rotate(35deg); transform-origin: top left; height: 120%; }
+        .wireframe-visual-zone::after { right: 0; transform: rotate(-35deg); transform-origin: top right; height: 120%; }
+
+        /* TARJETAS FLOTANTES DE INFO */
+        .info-box {
+            position: absolute;
+            background-color: white;
+            border: 2px solid var(--text-dark);
+            padding: 20px 35px;
+            text-align: center;
+            font-weight: 600;
+            min-width: 130px;
+            z-index: 2;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+        }
+
+        /* Posicionamiento exacto basado en la imagen del plano */
+        .info-box-center {
+            top: 30%;
+            left: 15%;
+            background-color: var(--vibrant-coral);
+            color: white;
+        }
+
+        .info-box-right-top {
+            top: 50%;
+            right: 5%;
+            background-color: var(--strong-cyan);
+        }
+
+        .info-box-right-bottom {
+            bottom: 10%;
+            right: 8%;
+            background-color: var(--banana-cream);
+        }
+
+        /* RESPONSIVO PARA PANTALLAS PEQUEÑAS */
+        @media (max-width: 992px) {
+            .navbar, .navbar-brand, .navbar-menu, .navbar-actions,
+            .hero-layout, .hero-left-col, .hero-right-col {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding-right: 0;
+            }
+            
+            .navbar-brand, .navbar-menu, .navbar-actions {
+                margin-bottom: 15px;
+            }
+
+            .hero-left-col {
+                margin-bottom: 40px;
+            }
+
+            .hero-buttons .btn {
+                margin: 5px;
+            }
+
+            .wireframe-visual-zone {
+                height: 350px;
+            }
+
+            .info-box {
+                position: relative;
+                display: inline-block;
+                margin: 10px;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+            }
+            
+            .wireframe-visual-zone {
+                height: auto;
+                padding: 30px 10px;
+                border: none;
+                background: none;
+            }
+            .wireframe-visual-zone::before, .wireframe-visual-zone::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            <div class="logo-box">Logo</div>
+        </div>
+        <nav class="navbar-menu">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Menu</a>
+            <a href="#">Chef</a>
+            <a href="#">Reservation</a>
+            <a href="#">Reviews</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="navbar-actions">
+            <button class="btn btn-order">Order Now</button>
+        </div>
+    </header>
+
+    <main class="hero-container">
+        <div class="hero-layout">
+            
+            <section class="hero-left-col">
+                <div class="title-card">
+                    <h1>TITLE</h1>
+                </div>
+                <p class="hero-description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-explore">Explore menu</button>
+                    <button class="btn btn-watch">Watch Video</button>
+                </div>
+            </section>
+
+            <section class="hero-right-col">
+                <div class="wireframe-visual-zone">
+                    
+                    <div class="info-box info-box-center">Info</div>
+                    
+                    <div class="info-box info-box-right-top">Info</div>
+                    
+                    <div class="info-box info-box-right-bottom">Info</div>
+                    
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
